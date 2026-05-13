@@ -9,7 +9,6 @@ export function CurriculumView({ curriculum, deviceId }) {
             key={module.id}
             module={module}
             deviceId={deviceId}
-            allModules={curriculum.modules}
           />
         ))}
       </div>

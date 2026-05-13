@@ -5,15 +5,13 @@ import { LessonCard } from './LessonCard';
 import { useProgressStore } from '../../stores/progressStore';
 import { formatMinutes } from '../../utils/helpers';
 
-export function ModuleCard({ module, deviceId, allModules }) {
+export function ModuleCard({ module, deviceId }) {
   const [isOpen, setIsOpen] = useState(true);
   const { getLessonStatus } = useProgressStore();
 
   const completedCount = module.lessons.filter(
     l => getLessonStatus(deviceId, l.id) === 'completed'
   ).length;
-
-  const allLessons = allModules.flatMap(m => m.lessons);
 
   return (
     <Card className="overflow-hidden">
@@ -41,20 +39,13 @@ export function ModuleCard({ module, deviceId, allModules }) {
 
       {isOpen && (
         <div className="border-t border-gray-200 dark:border-gray-700">
-          {module.lessons.map(lesson => {
-            const isLocked = lesson.prerequisites.some(preReqId => {
-              return getLessonStatus(deviceId, preReqId) !== 'completed';
-            });
-            return (
+          {module.lessons.map(lesson => (
               <LessonCard
                 key={lesson.id}
                 lesson={lesson}
                 deviceId={deviceId}
-                isLocked={isLocked}
-                allLessons={allLessons}
               />
-            );
-          })}
+          ))}
         </div>
       )}
     </Card>
