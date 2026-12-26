@@ -12,13 +12,16 @@ import { SettingsPage } from './pages/SettingsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { useSettingsStore } from './stores/settingsStore';
 import { seedDemoIfNeeded } from './services/seedDemo';
+import { useDeviceStore } from './stores/deviceStore';
 
 export default function App() {
   const loadSettings = useSettingsStore(s => s.loadSettings);
 
   useEffect(() => {
     loadSettings();
-    seedDemoIfNeeded();
+    seedDemoIfNeeded().then((added) => {
+      if (added) useDeviceStore.getState().fetchDevices();
+    });
 
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const handler = () => {

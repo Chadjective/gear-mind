@@ -1,12 +1,11 @@
-export const API_CONFIG = {
-  model: 'claude-sonnet-4-20250514',
-  maxTokensCurriculum: 8192,
-  maxTokensLesson: 4096,
-  maxManualLength: 50000,
-  maxLessonContext: 12000,
-  apiUrl: 'https://api.anthropic.com/v1/messages',
-  apiVersion: '2023-06-01'
+// One entry per task, so each can be tuned without touching the request code.
+export const AI_TASKS = {
+  curriculum: { model: 'claude-opus-5-6', effort: 'high', maxTokens: 64000 },
+  lesson: { model: 'claude-sonnet-5-6', effort: 'medium', maxTokens: 32000 }
 };
+
+// Roughly half of the model's 1M-token context. Longer manuals are refused, not cut.
+export const MAX_MANUAL_CHARS = 2_000_000;
 
 export const DEVICE_TYPES = [
   { value: 'synthesizer', label: 'Synthesizer' },
@@ -31,3 +30,5 @@ export const STATUS_MESSAGES = {
 };
 
 export const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
+
+export const DEFAULT_OLLAMA_URL = 'http://localhost:11434';

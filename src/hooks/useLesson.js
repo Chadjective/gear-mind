@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { generateLessonContent } from '../services/claude';
 import * as db from '../services/db';
 import { useSettingsStore } from '../stores/settingsStore';
-import { demoLessonContent } from '../data/demo-lessons';
+import { getDemoLesson } from '../data/demo-lessons';
 
 export function useLesson(deviceId, lessonId) {
   const [lesson, setLesson] = useState(null);
@@ -41,16 +41,12 @@ export function useLesson(deviceId, lessonId) {
 
       setLesson(foundLesson);
 
-      if (foundLesson.content) {
-        setContent(foundLesson.content);
-        setIsLoading(false);
-        return;
-      }
-
-      if (demoLessonContent[lessonId]) {
-        const demo = demoLessonContent[lessonId];
-        await db.updateLessonContent(curriculum.id, lessonId, demo);
-        setContent(demo);
+      // Demo lessons come before the saved copy so corrections reach returning visitors.
+      const demo = getDemoLesson(curriculum.id, lessonId);
+      const ready = demo || foundLesson.content;
+      if (ready) {
+        if (demo) await db.updateLessonContent(curriculum.id, lessonId, demo);
+        setContent(ready);
         setIsLoading(false);
         return;
       }

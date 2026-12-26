@@ -1,55 +1,77 @@
-import { API_CONFIG } from '../utils/constants';
+import { AI_TASKS, MAX_MANUAL_CHARS } from '../utils/constants';
 import { CURRICULUM_SYSTEM_PROMPT, buildCurriculumUserPrompt } from '../prompts/curriculumPrompt';
 import { LESSON_SYSTEM_PROMPT, buildLessonUserPrompt } from '../prompts/lessonPrompt';
+import { CURRICULUM_SCHEMA, LESSON_SCHEMA } from './outputSchemas';
 
-async function callClaude(systemPrompt, userMessage, apiKey, maxTokens = API_CONFIG.maxTokensLesson) {
+const STOP_MESSAGES = {
+  max_tokens: 'The reply was too long and got cut off. Please try again.',
+  refusal: 'Claude declined to answer this request.',
+  schema_enforcement_failed: 'Claude returned a badly formed reply. Please try again.'
+};
+
+function describeError(Anthropic, err) {
+  if (err instanceof Anthropic.AuthenticationError) {
+    return 'Your Anthropic API key was rejected. Check it in Settings.';
+  }
+  if (err instanceof Anthropic.RateLimitError) {
+    return 'Anthropic is rate limiting this key. Wait a minute and try again.';
+  }
+  if (err instanceof Anthropic.APIConnectionError) {
+    return 'Could not reach Anthropic. Check your connection and try again.';
+  }
+  return err.error?.error?.message || err.message;
+}
+
+async function callClaude(task, system, userMessage, schema, apiKey) {
   if (!apiKey) {
     throw new Error('Anthropic API key not configured. Add it in Settings.');
   }
 
-  const response = await fetch(API_CONFIG.apiUrl, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': apiKey,
-      'anthropic-version': API_CONFIG.apiVersion,
-      'anthropic-dangerous-direct-browser-access': 'true'
-    },
-    body: JSON.stringify({
-      model: API_CONFIG.model,
-      max_tokens: maxTokens,
-      system: systemPrompt,
-      messages: [{ role: 'user', content: userMessage }]
-    })
-  });
+  // Loaded on first use so it stays out of the startup bundle.
+  const { default: Anthropic } = await import('@anthropic-ai/sdk');
+  // The user's own key, used from their own browser.
+  const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
+  const { model, effort, maxTokens } = AI_TASKS[task];
 
-  if (!response.ok) {
-    const error = await response.json().catch(() => ({}));
-    throw new Error(error.error?.message || `API error: ${response.status}`);
+  let message;
+  try {
+    message = await client.beta.messages
+      .stream({
+        model,
+        max_tokens: maxTokens,
+        system,
+        messages: [{ role: 'user', content: userMessage }],
+        output_config: { effort, format: { type: 'json_schema', schema } },
+        // If a safety check declines the request, Anthropic retries it on another model.
+        betas: ['server-side-fallback-2026-07-01'],
+        fallbacks: 'default'
+      })
+      .finalMessage();
+  } catch (err) {
+    throw new Error(describeError(Anthropic, err), { cause: err });
   }
 
-  const data = await response.json();
-  return data.content[0].text;
-}
+  if (message.stop_reason !== 'end_turn') {
+    throw new Error(STOP_MESSAGES[message.stop_reason] || `No usable reply (${message.stop_reason}).`);
+  }
 
-function parseJsonResponse(text) {
-  let cleaned = text.trim();
-  if (cleaned.startsWith('```json')) cleaned = cleaned.slice(7);
-  else if (cleaned.startsWith('```')) cleaned = cleaned.slice(3);
-  if (cleaned.endsWith('```')) cleaned = cleaned.slice(0, -3);
-  return JSON.parse(cleaned.trim());
+  // Thinking blocks come first, so pick the text block by type.
+  const text = message.content.findLast(block => block.type === 'text')?.text;
+  if (!text) throw new Error('Claude returned an empty reply. Please try again.');
+  return JSON.parse(text);
 }
 
 export async function generateCurriculumOutline(manualText, deviceName, deviceType, apiKey) {
+  if (manualText.length > MAX_MANUAL_CHARS) {
+    throw new Error('This manual is too long to process in one go. Try splitting the PDF.');
+  }
   const userMessage = buildCurriculumUserPrompt(manualText, deviceName, deviceType);
-  const response = await callClaude(CURRICULUM_SYSTEM_PROMPT, userMessage, apiKey, API_CONFIG.maxTokensCurriculum);
-  return parseJsonResponse(response);
+  return callClaude('curriculum', CURRICULUM_SYSTEM_PROMPT, userMessage, CURRICULUM_SCHEMA, apiKey);
 }
 
 export async function generateLessonContent(manualText, lesson, deviceName, context, apiKey) {
   const userMessage = buildLessonUserPrompt(manualText, lesson, deviceName, context);
-  const response = await callClaude(LESSON_SYSTEM_PROMPT, userMessage, apiKey, API_CONFIG.maxTokensLesson);
-  return parseJsonResponse(response);
+  return callClaude('lesson', LESSON_SYSTEM_PROMPT, userMessage, LESSON_SCHEMA, apiKey);
 }
 
 export function extractRelevantSections(fullManualText, keywords, maxLength = 15000) {

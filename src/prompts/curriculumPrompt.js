@@ -33,7 +33,7 @@ export function buildCurriculumUserPrompt(manualText, deviceName, deviceType) {
 
 DEVICE MANUAL CONTENT:
 ---
-${manualText.slice(0, 50000)}
+${manualText}
 ---
 
 Generate a curriculum with this exact JSON structure:

@@ -189,6 +189,16 @@ export async function getAllSettings() {
 
 // ============ EXPORT / IMPORT ============
 
+// Never written to a backup file, and never taken from one. The Ollama address is here
+// so that a shared backup can't send someone's questions to another server.
+const SECRET_SETTINGS = ['apiKey', 'ollamaUrl'];
+
+export function withoutSecrets(settings = {}) {
+  return Object.fromEntries(
+    Object.entries(settings).filter(([key]) => !SECRET_SETTINGS.includes(key))
+  );
+}
+
 export async function exportAllData() {
   const data = {
     version: 1,
@@ -200,7 +210,7 @@ export async function exportAllData() {
     })),
     curricula: await db.curricula.toArray(),
     progress: await db.progress.toArray(),
-    settings: await getAllSettings()
+    settings: withoutSecrets(await getAllSettings())
   };
   return JSON.stringify(data, null, 2);
 }
@@ -214,6 +224,11 @@ export async function importData(jsonString) {
       if (!existing || new Date(device.updatedAt) > new Date(existing.updatedAt)) {
         await db.devices.put(device);
       }
+    }
+
+    // Backups hold the manual's text but not the PDF, so never replace a manual already here.
+    for (const manual of data.manuals || []) {
+      if (!await db.manuals.get(manual.id)) await db.manuals.put(manual);
     }
 
     for (const curriculum of data.curricula || []) {
@@ -230,7 +245,7 @@ export async function importData(jsonString) {
       }
     }
 
-    for (const [key, value] of Object.entries(data.settings || {})) {
+    for (const [key, value] of Object.entries(withoutSecrets(data.settings))) {
       await db.settings.put({ key, value });
     }
   });

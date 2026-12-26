@@ -4,7 +4,7 @@ PWA that helps musicians master their equipment through AI-generated curricula f
 
 ## Stack
 
-React 19, Vite 8, Tailwind CSS 4, Zustand 5, Dexie.js (IndexedDB), PDF.js, Claude API (Sonnet), vite-plugin-pwa.
+React 19, Vite 8, Tailwind CSS 4, Zustand 5, Dexie.js (IndexedDB), PDF.js, Claude API via `@anthropic-ai/sdk` (model per task in `AI_TASKS`), vite-plugin-pwa.
 
 ## Commands
 
@@ -19,7 +19,8 @@ npm run lint         # ESLint
 ## Key Decisions
 
 - **API key stored in browser** (IndexedDB via Settings), never in .env or bundle. User provides their own key.
-- **Demo device** (Hydrasynth Deluxe) seeds on first launch with pre-generated lesson content for lessons 1-1 and 1-2.
+- **Demo devices** (Hydrasynth Deluxe, AstroLab 37, MPC Key 37, OP-1) seed on launch with pre-written lessons checked against their manuals. Courses are listed in `src/services/seedDemo.js`.
+- **Help chat** runs on the user's own Ollama (`src/services/localModel.js`); no API key, and courses work without it.
 - **Tailwind v4** with CSS-based config (`@theme` in index.css), class-based dark mode via `@custom-variant dark`.
 - **DOMPurify** sanitizes all lesson HTML rendered via dangerouslySetInnerHTML.
 - **Named exports** for all components, no default exports (except App.jsx).

@@ -1,17 +1,22 @@
 import { create } from 'zustand';
 import * as db from '../services/db';
+import { DEFAULT_OLLAMA_URL } from '../utils/constants';
 
 export const useSettingsStore = create((set, get) => ({
   theme: 'system',
   textSize: 'normal',
   apiKey: '',
+  ollamaUrl: DEFAULT_OLLAMA_URL,
+  ollamaModel: '',
   isLoaded: false,
 
   loadSettings: async () => {
     const theme = await db.getSetting('theme') || 'system';
     const textSize = await db.getSetting('textSize') || 'normal';
     const apiKey = await db.getSetting('apiKey') || '';
-    set({ theme, textSize, apiKey, isLoaded: true });
+    const ollamaUrl = await db.getSetting('ollamaUrl') || DEFAULT_OLLAMA_URL;
+    const ollamaModel = await db.getSetting('ollamaModel') || '';
+    set({ theme, textSize, apiKey, ollamaUrl, ollamaModel, isLoaded: true });
     get().applyTheme(theme);
     get().applyTextSize(textSize);
   },
@@ -31,6 +36,12 @@ export const useSettingsStore = create((set, get) => ({
   setApiKey: async (apiKey) => {
     await db.setSetting('apiKey', apiKey);
     set({ apiKey });
+  },
+
+  setOllama: async (ollamaUrl, ollamaModel) => {
+    await db.setSetting('ollamaUrl', ollamaUrl);
+    await db.setSetting('ollamaModel', ollamaModel);
+    set({ ollamaUrl, ollamaModel });
   },
 
   applyTheme: (theme) => {

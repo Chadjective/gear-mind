@@ -1,6 +1,5 @@
 import { useState, useCallback } from 'react';
 import { generateCurriculumOutline } from '../services/claude';
-import { extractTextFromPdf } from '../services/pdf';
 import * as db from '../services/db';
 import { useSettingsStore } from '../stores/settingsStore';
 
@@ -24,7 +23,8 @@ export function useCurriculum(deviceId) {
     }
   }, [deviceId]);
 
-  const generateCurriculum = useCallback(async (pdfFile, device) => {
+  // Works from the stored manual, so a failed run can be retried without re-uploading.
+  const generateCurriculum = useCallback(async (manual, device) => {
     const apiKey = useSettingsStore.getState().apiKey;
     if (!apiKey) throw new Error('API key not configured. Add it in Settings.');
 
@@ -32,32 +32,17 @@ export function useCurriculum(deviceId) {
     setError(null);
 
     try {
-      setStatus('reading');
-      const { text: manualText, pageCount } = await extractTextFromPdf(pdfFile);
-
-      setStatus('extracting');
-      const manualId = await db.addManual({
-        deviceId,
-        filename: pdfFile.name,
-        fileSize: pdfFile.size,
-        pageCount,
-        pdfBlob: pdfFile,
-        extractedText: manualText,
-        processedAt: null
-      });
-      await db.updateDevice(deviceId, { manualId });
-
       setStatus('generating');
-      const curriculumData = await generateCurriculumOutline(manualText, device.name, device.type, apiKey);
+      const curriculumData = await generateCurriculumOutline(manual.extractedText, device.name, device.type, apiKey);
 
       const curriculumId = await db.addCurriculum({
         ...curriculumData,
         deviceId,
-        manualId
+        manualId: manual.id
       });
 
       await db.updateDevice(deviceId, { curriculumId });
-      await db.updateManual(manualId, { processedAt: new Date().toISOString() });
+      await db.updateManual(manual.id, { processedAt: new Date().toISOString() });
 
       const saved = await db.getCurriculum(curriculumId);
       setCurriculum(saved);

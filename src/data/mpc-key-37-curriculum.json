@@ -1,0 +1,341 @@
+{
+  "id": "curriculum-mpc-key-37-001",
+  "deviceId": "device-mpc-key-37-001",
+  "manualId": "manual-mpc-key-37-001",
+  "title": "MPC Key 37 Course",
+  "description": "A hands-on course for the Akai MPC Key 37, from a first beat to a finished track.",
+  "estimatedTotalTime": 270,
+  "modules": [
+    {
+      "id": "module-1",
+      "title": "First Beat",
+      "description": "Get around and record your first loop.",
+      "order": 1,
+      "estimatedTime": 65,
+      "lessons": [
+        {
+          "id": "lesson-1-1",
+          "moduleId": "module-1",
+          "title": "Finding Your Way",
+          "order": 1,
+          "estimatedTime": 10,
+          "prerequisites": [],
+          "objectives": [
+            "Use the screen, data dial and Menu",
+            "Return to Main Mode",
+            "Undo a change"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-1-2",
+          "moduleId": "module-1",
+          "title": "Pads and Tracks",
+          "order": 2,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-1-1"
+          ],
+          "objectives": [
+            "Select the drum track",
+            "Use pad banks and Full Level"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-1-3",
+          "moduleId": "module-1",
+          "title": "Record a Drum Beat",
+          "order": 3,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-1-2"
+          ],
+          "objectives": [
+            "Record a two-bar loop",
+            "Overdub without erasing"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-1-4",
+          "moduleId": "module-1",
+          "title": "Saving Your Project",
+          "order": 4,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-1-3"
+          ],
+          "objectives": [
+            "Save a new project file",
+            "Understand Project versus Project As"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-1-5",
+          "moduleId": "module-1",
+          "title": "Mini-Project: Your First Loop",
+          "order": 5,
+          "estimatedTime": 20,
+          "prerequisites": [
+            "lesson-1-4"
+          ],
+          "objectives": [
+            "Build a loop from a new project",
+            "Save it"
+          ],
+          "content": null,
+          "generatedAt": null
+        }
+      ]
+    },
+    {
+      "id": "module-2",
+      "title": "Playing the Keys",
+      "description": "Add instruments, melodies and chords.",
+      "order": 2,
+      "estimatedTime": 55,
+      "lessons": [
+        {
+          "id": "lesson-2-1",
+          "moduleId": "module-2",
+          "title": "Choosing Sounds",
+          "order": 1,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-1-5"
+          ],
+          "objectives": [
+            "Browse presets in Sounds Mode",
+            "Store favorites"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-2-2",
+          "moduleId": "module-2",
+          "title": "Recording a Melody",
+          "order": 2,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-2-1"
+          ],
+          "objectives": [
+            "Add a plugin track",
+            "Record without losing your drums"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-2-3",
+          "moduleId": "module-2",
+          "title": "Arpeggiator and Chords",
+          "order": 3,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-2-2"
+          ],
+          "objectives": [
+            "Use the arpeggiator and Latch",
+            "Use Chord Mode"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-2-4",
+          "moduleId": "module-2",
+          "title": "Notes and Chords on Pads",
+          "order": 4,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-2-3"
+          ],
+          "objectives": [
+            "Set up Pad Perform",
+            "Play in a chosen scale"
+          ],
+          "content": null,
+          "generatedAt": null
+        }
+      ]
+    },
+    {
+      "id": "module-3",
+      "title": "Shaping the Sequence",
+      "description": "Tighten, edit and balance what you made.",
+      "order": 3,
+      "estimatedTime": 55,
+      "lessons": [
+        {
+          "id": "lesson-3-1",
+          "moduleId": "module-3",
+          "title": "Timing Correct",
+          "order": 1,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-2-4"
+          ],
+          "objectives": [
+            "Quantize notes",
+            "Use Strength and Swing"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-3-2",
+          "moduleId": "module-3",
+          "title": "The Step Sequencer",
+          "order": 2,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-3-1"
+          ],
+          "objectives": [
+            "Program a beat step by step"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-3-3",
+          "moduleId": "module-3",
+          "title": "Editing in Grid View",
+          "order": 3,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-3-2"
+          ],
+          "objectives": [
+            "Add, remove and move notes",
+            "Change velocity"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-3-4",
+          "moduleId": "module-3",
+          "title": "Levels, Pan and Effects",
+          "order": 4,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-3-3"
+          ],
+          "objectives": [
+            "Shape a single pad",
+            "Balance tracks"
+          ],
+          "content": null,
+          "generatedAt": null
+        }
+      ]
+    },
+    {
+      "id": "module-4",
+      "title": "Sampling",
+      "description": "Make sounds of your own.",
+      "order": 4,
+      "estimatedTime": 35,
+      "lessons": [
+        {
+          "id": "lesson-4-1",
+          "moduleId": "module-4",
+          "title": "Sampling",
+          "order": 1,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-3-4"
+          ],
+          "objectives": [
+            "Set input level and threshold",
+            "Assign a sample to a pad"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-4-2",
+          "moduleId": "module-4",
+          "title": "Chopping",
+          "order": 2,
+          "estimatedTime": 20,
+          "prerequisites": [
+            "lesson-4-1"
+          ],
+          "objectives": [
+            "Slice a loop",
+            "Make a drum track from slices"
+          ],
+          "content": null,
+          "generatedAt": null
+        }
+      ]
+    },
+    {
+      "id": "module-5",
+      "title": "Building a Song",
+      "description": "Turn loops into a finished track.",
+      "order": 5,
+      "estimatedTime": 60,
+      "lessons": [
+        {
+          "id": "lesson-5-1",
+          "moduleId": "module-5",
+          "title": "Sequences and Track Mutes",
+          "order": 1,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-4-2"
+          ],
+          "objectives": [
+            "Make a second sequence",
+            "Mute tracks in time"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-5-2",
+          "moduleId": "module-5",
+          "title": "Song Mode",
+          "order": 2,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-5-1"
+          ],
+          "objectives": [
+            "Chain sequences",
+            "Export audio"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-5-3",
+          "moduleId": "module-5",
+          "title": "Mini-Project: Your First Track",
+          "order": 3,
+          "estimatedTime": 30,
+          "prerequisites": [
+            "lesson-5-2"
+          ],
+          "objectives": [
+            "Finish and export a track",
+            "Save the project"
+          ],
+          "content": null,
+          "generatedAt": null
+        }
+      ]
+    }
+  ]
+}

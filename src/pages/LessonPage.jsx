@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { LessonView } from '../components/lesson/LessonView';
+import { HelpChat } from '../components/lesson/HelpChat';
 import { LoadingSpinner } from '../components/common/LoadingSpinner';
 import { useLesson } from '../hooks/useLesson';
 import { useProgressStore } from '../stores/progressStore';
@@ -53,18 +54,21 @@ export function LessonPage() {
         <ArrowLeft className="w-4 h-4" /> Back to curriculum
       </button>
 
-      {isLoading || !lesson ? (
+      {isLoading || !lesson || lesson.id !== lessonId ? (
         <div className="py-16">
           <LoadingSpinner size="lg" message="Preparing your lesson... good things take a moment." />
         </div>
       ) : (
-        <LessonView
-          lesson={lesson}
-          content={content}
-          isLoading={false}
-          status={status}
-          onComplete={handleComplete}
-        />
+        <>
+          <LessonView
+            lesson={lesson}
+            content={content}
+            isLoading={false}
+            status={status}
+            onComplete={handleComplete}
+          />
+          {content && <HelpChat key={`${deviceId}/${lessonId}`} deviceId={deviceId} lesson={lesson} content={content} />}
+        </>
       )}
     </div>
   );

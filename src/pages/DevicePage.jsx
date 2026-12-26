@@ -51,19 +51,29 @@ export function DevicePage() {
     }
   }, [deviceId, loadManual, loadCurriculum, fetchCurriculumForDevice, fetchProgressForDevice]);
 
-  const handleManualUpload = async (file) => {
-    if (!apiKey) {
-      toast.error('Add your Anthropic API key in Settings first.');
-      return;
-    }
+  const runGeneration = async (source) => {
     try {
-      const uploadedManual = await uploadManual(file);
-      await generateCurriculum(file, device);
+      await generateCurriculum(source, device);
       await fetchCurriculumForDevice(deviceId);
       toast.success('Curriculum generated!');
     } catch (err) {
       toast.error(err.message);
     }
+  };
+
+  const handleManualUpload = async (file) => {
+    if (!apiKey) {
+      toast.error('Add your Anthropic API key in Settings first.');
+      return;
+    }
+    let uploadedManual;
+    try {
+      uploadedManual = await uploadManual(file);
+    } catch (err) {
+      toast.error(err.message);
+      return;
+    }
+    await runGeneration(uploadedManual);
   };
 
   const handleEdit = async (data) => {
@@ -157,8 +167,16 @@ export function DevicePage() {
         />
       )}
 
-      {manual && !curriculum && genStatus === 'idle' && (
-        <ManualStatus manual={manual} />
+      {manual && !curriculum && !isUploading && (genStatus === 'idle' || genStatus === 'error') && (
+        <div className="space-y-3">
+          <ManualStatus manual={manual} />
+          <Button onClick={() => runGeneration(manual)} disabled={!apiKey}>
+            Build curriculum
+          </Button>
+          {!apiKey && (
+            <p className="text-sm text-amber-600 dark:text-amber-400">Add your Anthropic API key in Settings first.</p>
+          )}
+        </div>
       )}
 
       {curriculum && (

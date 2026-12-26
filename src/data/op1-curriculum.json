@@ -1,0 +1,360 @@
+{
+  "id": "curriculum-op1-001",
+  "deviceId": "device-op1-001",
+  "manualId": "manual-op1-001",
+  "title": "OP-1 Course",
+  "description": "A hands-on course for the original Teenage Engineering OP-1, from a first sound to a finished song.",
+  "estimatedTotalTime": 285,
+  "modules": [
+    {
+      "id": "module-1",
+      "title": "Sounds",
+      "description": "Find your way and make sounds you like.",
+      "order": 1,
+      "estimatedTime": 55,
+      "lessons": [
+        {
+          "id": "lesson-1-1",
+          "moduleId": "module-1",
+          "title": "Finding Your Way",
+          "order": 1,
+          "estimatedTime": 10,
+          "prerequisites": [],
+          "objectives": [
+            "Use the main modes and encoders",
+            "Use Help"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-1-2",
+          "moduleId": "module-1",
+          "title": "Playing and Choosing Sounds",
+          "order": 2,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-1-1"
+          ],
+          "objectives": [
+            "Select synth sounds and drum kits",
+            "Shift octaves"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-1-3",
+          "moduleId": "module-1",
+          "title": "Engine and Envelope",
+          "order": 3,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-1-2"
+          ],
+          "objectives": [
+            "Shape a tone",
+            "Undo edits"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-1-4",
+          "moduleId": "module-1",
+          "title": "Effects and LFO",
+          "order": 4,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-1-3"
+          ],
+          "objectives": [
+            "Add an effect",
+            "Add movement with an LFO"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-1-5",
+          "moduleId": "module-1",
+          "title": "Saving a Sound",
+          "order": 5,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-1-4"
+          ],
+          "objectives": [
+            "Store a snapshot"
+          ],
+          "content": null,
+          "generatedAt": null
+        }
+      ]
+    },
+    {
+      "id": "module-2",
+      "title": "The Tape",
+      "description": "Record and rearrange on four tracks.",
+      "order": 2,
+      "estimatedTime": 75,
+      "lessons": [
+        {
+          "id": "lesson-2-1",
+          "moduleId": "module-2",
+          "title": "Your First Tape Track",
+          "order": 1,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-1-5"
+          ],
+          "objectives": [
+            "Set a level and record"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-2-2",
+          "moduleId": "module-2",
+          "title": "Layers on Four Tracks",
+          "order": 2,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-2-1"
+          ],
+          "objectives": [
+            "Record parts on separate tracks"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-2-3",
+          "moduleId": "module-2",
+          "title": "Lift, Drop and Split",
+          "order": 3,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-2-2"
+          ],
+          "objectives": [
+            "Move, copy and cut takes"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-2-4",
+          "moduleId": "module-2",
+          "title": "Loops and Tape Tricks",
+          "order": 4,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-2-3"
+          ],
+          "objectives": [
+            "Loop a section",
+            "Perform with tape tricks"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-2-5",
+          "moduleId": "module-2",
+          "title": "Mini-Project: Tape Sketch",
+          "order": 5,
+          "estimatedTime": 20,
+          "prerequisites": [
+            "lesson-2-4"
+          ],
+          "objectives": [
+            "Make a three-part sketch"
+          ],
+          "content": null,
+          "generatedAt": null
+        }
+      ]
+    },
+    {
+      "id": "module-3",
+      "title": "Sequencers",
+      "description": "Lock the timing and program parts.",
+      "order": 3,
+      "estimatedTime": 55,
+      "lessons": [
+        {
+          "id": "lesson-3-1",
+          "moduleId": "module-3",
+          "title": "Tempo and Beat Match",
+          "order": 1,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-2-5"
+          ],
+          "objectives": [
+            "Set tempo",
+            "Use bar markers"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-3-2",
+          "moduleId": "module-3",
+          "title": "The Endless Sequencer",
+          "order": 2,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-3-1"
+          ],
+          "objectives": [
+            "Enter and transpose a riff"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-3-3",
+          "moduleId": "module-3",
+          "title": "The Pattern Sequencer",
+          "order": 3,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-3-2"
+          ],
+          "objectives": [
+            "Program a drum beat"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-3-4",
+          "moduleId": "module-3",
+          "title": "Tombola, Sketch and Arpeggio",
+          "order": 4,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-3-3"
+          ],
+          "objectives": [
+            "Try the other sequencers"
+          ],
+          "content": null,
+          "generatedAt": null
+        }
+      ]
+    },
+    {
+      "id": "module-4",
+      "title": "Your Own Sounds",
+      "description": "Cut drum kits and sample.",
+      "order": 4,
+      "estimatedTime": 35,
+      "lessons": [
+        {
+          "id": "lesson-4-1",
+          "moduleId": "module-4",
+          "title": "Drum Kits",
+          "order": 1,
+          "estimatedTime": 20,
+          "prerequisites": [
+            "lesson-3-4"
+          ],
+          "objectives": [
+            "Set slice points",
+            "Copy slices"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-4-2",
+          "moduleId": "module-4",
+          "title": "Sampling",
+          "order": 2,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-4-1"
+          ],
+          "objectives": [
+            "Record a sound with the mic"
+          ],
+          "content": null,
+          "generatedAt": null
+        }
+      ]
+    },
+    {
+      "id": "module-5",
+      "title": "Finishing",
+      "description": "Mix, record and back up.",
+      "order": 5,
+      "estimatedTime": 65,
+      "lessons": [
+        {
+          "id": "lesson-5-1",
+          "moduleId": "module-5",
+          "title": "The Mixer",
+          "order": 1,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-4-2"
+          ],
+          "objectives": [
+            "Balance, pan and EQ"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-5-2",
+          "moduleId": "module-5",
+          "title": "Recording to Album",
+          "order": 2,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-5-1"
+          ],
+          "objectives": [
+            "Record the master output"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-5-3",
+          "moduleId": "module-5",
+          "title": "Backing Up",
+          "order": 3,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-5-2"
+          ],
+          "objectives": [
+            "Copy your work to a computer"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-5-4",
+          "moduleId": "module-5",
+          "title": "Mini-Project: Your First Song",
+          "order": 4,
+          "estimatedTime": 30,
+          "prerequisites": [
+            "lesson-5-3"
+          ],
+          "objectives": [
+            "Finish and back up a song"
+          ],
+          "content": null,
+          "generatedAt": null
+        }
+      ]
+    }
+  ]
+}
