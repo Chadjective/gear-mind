@@ -9,7 +9,7 @@ const STOP_MESSAGES = {
   schema_enforcement_failed: 'Claude returned a badly formed reply. Please try again.'
 };
 
-function describeError(Anthropic, err) {
+export function describeError(Anthropic, err) {
   if (err instanceof Anthropic.AuthenticationError) {
     return 'Your Anthropic API key was rejected. Check it in Settings.';
   }

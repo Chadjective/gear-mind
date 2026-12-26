@@ -3,7 +3,7 @@ import { Card } from './Card';
 import { Button } from './Button';
 import { useSettingsStore } from '../../stores/settingsStore';
 import { listModels } from '../../services/assistant';
-import { GEMINI_MODELS } from '../../utils/constants';
+import { CLAUDE_CHAT_MODELS, GEMINI_MODELS } from '../../utils/constants';
 
 const field = 'w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 px-3 py-2';
 const label = 'block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1';
@@ -25,10 +25,31 @@ export function ChatSettings() {
         className={`${field} mb-4`}
       >
         <option value="ollama">Ollama on my computer (no key)</option>
+        <option value="claude">Claude (my own key)</option>
         <option value="gemini">Google Gemini (my own key)</option>
       </select>
-      {chatProvider === 'gemini' ? <GeminiSettings /> : <OllamaSettings />}
+      {chatProvider === 'claude' && <ClaudeSettings />}
+      {chatProvider === 'gemini' && <GeminiSettings />}
+      {chatProvider === 'ollama' && <OllamaSettings />}
     </Card>
+  );
+}
+
+function ClaudeSettings() {
+  const { apiKey, claudeModel, saveSetting } = useSettingsStore();
+
+  return (
+    <>
+      <p className={note}>
+        Uses the Anthropic key in the <strong>API Key</strong> box above{apiKey ? '' : ', which is empty'}.
+        Your questions, the lesson text and matching manual pages are sent to Anthropic and billed to that key.
+        Web search costs extra: $10 per 1,000 searches, plus the text it reads.
+      </p>
+      <label htmlFor="claude-model" className={label}>Model</label>
+      <select id="claude-model" value={claudeModel} onChange={(e) => saveSetting('claudeModel', e.target.value)} className={field}>
+        {CLAUDE_CHAT_MODELS.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
+      </select>
+    </>
   );
 }
 
@@ -43,6 +64,7 @@ function GeminiSettings() {
         <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" className={link}>Google AI Studio</a>.
         It stays in this browser, is left out of backups and is sent only to Google. Your questions, the
         lesson text and matching manual pages go to Google too; check its terms for how free-tier use is treated.
+        Web search needs billing turned on for your key; Google does not include it in the free tier.
       </p>
       <label htmlFor="gemini-key" className={label}>Gemini API key</label>
       <div className="flex gap-2 mb-3">

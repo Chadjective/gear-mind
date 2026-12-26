@@ -1,6 +1,7 @@
-// Help chat. Answers come from Ollama on the user's own computer, or from Google Gemini
-// with the user's own key. Neither is needed for the courses.
-import { DEFAULT_OLLAMA_URL, GEMINI_MODELS } from '../utils/constants';
+// Help chat. Answers come from Ollama on the user's own computer, or from Claude or Google
+// Gemini with the user's own key. None of them is needed for the courses.
+import { CLAUDE_CHAT_MODELS, DEFAULT_OLLAMA_URL, GEMINI_MODELS } from '../utils/constants';
+import { describeError } from './claude';
 
 const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
 
@@ -110,10 +111,11 @@ function ollamaText(line) {
   return data.message?.content;
 }
 
-function geminiText(line) {
+function geminiText(line, onGrounding) {
   if (!line.startsWith('data:')) return '';
   const data = JSON.parse(line.slice(5));
   if (data.error) throw new Error(data.error.message);
+  if (data.candidates?.[0]?.groundingMetadata) onGrounding(data.candidates[0].groundingMetadata);
   return (data.candidates?.[0]?.content?.parts || [])
     .filter(part => !part.thought)
     .map(part => part.text || '')
@@ -147,7 +149,7 @@ export async function askLocalModel({ url, model, system, history, onText, signa
 }
 
 /** The same for Gemini. The key goes in a header so it never appears in an address. */
-export async function askGemini({ apiKey, model, system, history, onText, signal }) {
+export async function askGemini({ apiKey, model, system, history, webSearch, onText, onSources, signal }) {
   const response = await request(
     `${GEMINI_URL}/${model || GEMINI_MODELS[0].id}:streamGenerateContent?alt=sse`,
     {
@@ -156,6 +158,7 @@ export async function askGemini({ apiKey, model, system, history, onText, signal
       signal,
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: system }] },
+        ...(webSearch && { tools: [{ google_search: {} }] }),
         contents: history.map(m => ({
           role: m.role === 'assistant' ? 'model' : 'user',
           parts: [{ text: m.content }]
@@ -165,12 +168,79 @@ export async function askGemini({ apiKey, model, system, history, onText, signal
     "Couldn't reach Google. Check your internet connection.",
     'Gemini'
   );
-  return collect(response, geminiText, onText);
+  const found = [];
+  let suggestions = '';
+  const answer = await collect(response, (line) => geminiText(line, (grounding) => {
+    for (const chunk of grounding.groundingChunks || []) found.push(chunk.web);
+    suggestions = grounding.searchEntryPoint?.renderedContent || suggestions;
+  }), onText);
+  if (webSearch) onSources?.({ sources: uniqueSources(found), suggestions });
+  return answer;
 }
 
+const uniqueSources = (found) => [...new Map(
+  found
+    .filter(s => /^https?:\/\//i.test(s?.url || s?.uri || ''))
+    .map(s => [s.url || s.uri, { url: s.url || s.uri, title: s.title || s.url || s.uri }])
+).values()];
+
+const MAX_CONTINUES = 3;
+
+/** The same for Claude, using the Anthropic key saved in Settings. */
+export async function askClaude({ apiKey, model, system, history, webSearch, onText, onSources, signal }) {
+  const { default: Anthropic } = await import('@anthropic-ai/sdk');
+  const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
+  const chosen = CLAUDE_CHAT_MODELS.find(m => m.id === model) || CLAUDE_CHAT_MODELS[0];
+  const messages = [...history];
+  const found = [];
+  let answer = '';
+
+  for (let turn = 0; turn <= MAX_CONTINUES; turn++) {
+    let message;
+    try {
+      const stream = client.beta.messages.stream({
+        model: chosen.id,
+        max_tokens: 16000,
+        system,
+        messages,
+        output_config: { effort: 'medium' },
+        ...(webSearch && { tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 3 }] }),
+        ...(chosen.fallback && { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' })
+      }, { signal });
+      stream.on('text', (delta) => {
+        answer += delta;
+        onText?.(answer);
+      });
+      message = await stream.finalMessage();
+    } catch (err) {
+      if (signal?.aborted) throw new DOMException('Stopped', 'AbortError');
+      throw new Error(describeError(Anthropic, err), { cause: err });
+    }
+
+    if (message.stop_reason === 'refusal') throw new Error('Claude declined to answer this question.');
+    for (const block of message.content) {
+      if (block.type === 'text') found.push(...(block.citations || []));
+    }
+    // A long search can pause; sending the reply back lets Claude carry on.
+    if (message.stop_reason !== 'pause_turn') break;
+    messages.push({ role: 'assistant', content: message.content });
+  }
+
+  if (!answer) throw new Error('Claude sent back an empty answer. Try again.');
+  if (webSearch) onSources?.({ sources: uniqueSources(found), suggestions: '' });
+  return answer;
+}
+
+const SEARCH_NOTE = 'Web search is on. Use it for what the notes above do not cover, such as firmware changes. Prefer the notes for this device, say which parts come from the web, and point out any disagreement.';
+
 /** Sends a question to whichever service is chosen in Settings. */
-export function ask({ chatProvider, ollamaUrl, ollamaModel, geminiKey, geminiModel }, request) {
-  return chatProvider === 'gemini'
-    ? askGemini({ ...request, apiKey: geminiKey, model: geminiModel })
-    : askLocalModel({ ...request, url: ollamaUrl, model: ollamaModel });
+export function ask(settings, request) {
+  const { chatProvider, webSearch } = settings;
+  if (chatProvider !== 'claude' && chatProvider !== 'gemini') {
+    return askLocalModel({ ...request, url: settings.ollamaUrl, model: settings.ollamaModel });
+  }
+  const online = { ...request, webSearch, system: webSearch ? `${request.system}\n\n${SEARCH_NOTE}` : request.system };
+  return chatProvider === 'claude'
+    ? askClaude({ ...online, apiKey: settings.apiKey, model: settings.claudeModel })
+    : askGemini({ ...online, apiKey: settings.geminiKey, model: settings.geminiModel });
 }

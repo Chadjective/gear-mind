@@ -98,7 +98,7 @@ export function SettingsPage() {
           API Key
         </h2>
         <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-          To generate lessons, you need an Anthropic API key.{' '}
+          To generate lessons, or to ask Claude questions, you need an Anthropic API key.{' '}
           <a
             href="https://console.anthropic.com/"
             target="_blank"

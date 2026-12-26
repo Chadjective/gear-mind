@@ -14,9 +14,11 @@ export function AskBox({ title, placeholder, intro, buildSystem }) {
   const [error, setError] = useState(null);
   const abort = useRef(null);
 
-  const gemini = settings.chatProvider === 'gemini';
-  const ready = gemini ? settings.geminiKey : settings.ollamaModel;
-  const model = gemini ? settings.geminiModel : settings.ollamaModel;
+  const { chatProvider, webSearch, saveSetting } = settings;
+  const [ready, model, company] = {
+    claude: [settings.apiKey, settings.claudeModel, 'Anthropic'],
+    gemini: [settings.geminiKey, settings.geminiModel, 'Google']
+  }[chatProvider] || [settings.ollamaModel, settings.ollamaModel, null];
 
   useEffect(() => () => abort.current?.abort(), []);
 
@@ -32,12 +34,19 @@ export function AskBox({ title, placeholder, intro, buildSystem }) {
     setBusy(true);
     abort.current = new AbortController();
 
+    let reply = { role: 'assistant', content: '' };
+    const show = (change) => {
+      reply = { ...reply, ...change };
+      setMessages([...history, reply]);
+    };
+
     try {
       await ask(settings, {
         system: await buildSystem(text),
-        history: history.slice(-5),
+        history: history.slice(-5).map(({ role, content }) => ({ role, content })),
         signal: abort.current.signal,
-        onText: (answer) => setMessages([...history, { role: 'assistant', content: answer }])
+        onText: (content) => show({ content }),
+        onSources: show
       });
     } catch (err) {
       if (err.name !== 'AbortError') {
@@ -56,22 +65,31 @@ export function AskBox({ title, placeholder, intro, buildSystem }) {
 
       {!ready ? (
         <p className="text-sm text-gray-600 dark:text-gray-400">
-          {intro} Use Google Gemini with your own key, or a model on your own computer.{' '}
+          {intro} Use Claude or Google Gemini with your own key, or a model on your own computer.{' '}
           <Link to="/settings" className="text-brand-primary underline">Set it up in Settings</Link>.
         </p>
       ) : (
         <>
           <div className="space-y-3 mb-3" aria-live="polite">
             {messages.map((m, i) => (
-              <p key={i} className="whitespace-pre-wrap text-sm text-gray-800 dark:text-gray-200">
-                <strong>{m.role === 'user' ? 'You: ' : 'Helper: '}</strong>{m.content}
-              </p>
+              <div key={i} className="text-sm text-gray-800 dark:text-gray-200">
+                <p className="whitespace-pre-wrap">
+                  <strong>{m.role === 'user' ? 'You: ' : 'Helper: '}</strong>{m.content}
+                </p>
+                <Sources sources={m.sources} suggestions={m.suggestions} />
+              </div>
             ))}
             {busy && messages.at(-1)?.role === 'user' && (
               <p className="text-sm text-gray-500 dark:text-gray-400">Thinking...</p>
             )}
           </div>
           {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400 mb-2">{error}</p>}
+          {company && (
+            <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 mb-2">
+              <input type="checkbox" checked={webSearch} onChange={(e) => saveSetting('webSearch', e.target.checked)} />
+              Search the web too (costs extra)
+            </label>
+          )}
           <form onSubmit={submit} className="flex gap-2">
             <input
               value={question}
@@ -84,10 +102,35 @@ export function AskBox({ title, placeholder, intro, buildSystem }) {
           </form>
           <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
             Answers come from {model} and can be wrong. Check button names against your manual.
-            {gemini && ' Your question and the notes it is answered from are sent to Google.'}
+            {company && ` Your question and the notes it is answered from are sent to ${company}.`}
           </p>
         </>
       )}
     </Card>
+  );
+}
+
+function Sources({ sources, suggestions }) {
+  return (
+    <>
+      {sources?.length > 0 && (
+        <ul className="mt-1 list-disc pl-5 text-xs">
+          {sources.map(s => (
+            <li key={s.url}>
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-brand-primary underline break-all">{s.title}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {/* Google requires its search suggestions to be shown as sent. No scripts can run in this frame. */}
+      {suggestions && (
+        <iframe
+          title="Google Search suggestions"
+          sandbox="allow-popups allow-popups-to-escape-sandbox"
+          srcDoc={`<base target="_blank">${suggestions}`}
+          className="mt-2 w-full h-16 border-0"
+        />
+      )}
+    </>
   );
 }

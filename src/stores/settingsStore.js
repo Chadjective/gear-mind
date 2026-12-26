@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import * as db from '../services/db';
-import { DEFAULT_OLLAMA_URL, GEMINI_MODELS } from '../utils/constants';
+import { CLAUDE_CHAT_MODELS, DEFAULT_OLLAMA_URL, GEMINI_MODELS } from '../utils/constants';
 
 export const useSettingsStore = create((set, get) => ({
   theme: 'system',
@@ -11,6 +11,8 @@ export const useSettingsStore = create((set, get) => ({
   chatProvider: 'ollama',
   geminiKey: '',
   geminiModel: GEMINI_MODELS[0].id,
+  claudeModel: CLAUDE_CHAT_MODELS[0].id,
+  webSearch: false,
   isLoaded: false,
 
   loadSettings: async () => {
@@ -22,7 +24,9 @@ export const useSettingsStore = create((set, get) => ({
     const chatProvider = await db.getSetting('chatProvider') || 'ollama';
     const geminiKey = await db.getSetting('geminiKey') || '';
     const geminiModel = await db.getSetting('geminiModel') || GEMINI_MODELS[0].id;
-    set({ theme, textSize, apiKey, ollamaUrl, ollamaModel, chatProvider, geminiKey, geminiModel, isLoaded: true });
+    const claudeModel = await db.getSetting('claudeModel') || CLAUDE_CHAT_MODELS[0].id;
+    const webSearch = await db.getSetting('webSearch') || false;
+    set({ theme, textSize, apiKey, ollamaUrl, ollamaModel, chatProvider, geminiKey, geminiModel, claudeModel, webSearch, isLoaded: true });
     get().applyTheme(theme);
     get().applyTextSize(textSize);
   },
@@ -50,7 +54,7 @@ export const useSettingsStore = create((set, get) => ({
     set({ ollamaUrl, ollamaModel });
   },
 
-  // For the chat settings: chatProvider, geminiKey, geminiModel.
+  // For the chat settings: chatProvider, geminiKey, geminiModel, claudeModel, webSearch.
   saveSetting: async (key, value) => {
     await db.setSetting(key, value);
     set({ [key]: value });
