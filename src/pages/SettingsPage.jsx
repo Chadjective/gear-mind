@@ -5,7 +5,7 @@ import { Card } from '../components/common/Card';
 import { useSettingsStore } from '../stores/settingsStore';
 import { exportAllData, importData } from '../services/db';
 import { toast } from '../components/common/Toast';
-import { LocalModelSettings } from '../components/common/LocalModelSettings';
+import { ChatSettings } from '../components/common/ChatSettings';
 
 export function SettingsPage() {
   const { theme, setTheme, textSize, setTextSize, apiKey, setApiKey } = useSettingsStore();
@@ -133,7 +133,7 @@ export function SettingsPage() {
         </div>
       </Card>
 
-      <LocalModelSettings />
+      <ChatSettings />
 
       <Card className="p-6">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Data</h2>
@@ -154,7 +154,7 @@ export function SettingsPage() {
           </label>
         </div>
         <p className="text-xs text-gray-500 dark:text-gray-400 mt-3">
-          Export saves devices, curricula, and progress as JSON. Your API key and PDF files are not included in backups.
+          Export saves devices, curricula, and progress as JSON. Your API keys and PDF files are not included in backups.
         </p>
       </Card>
 

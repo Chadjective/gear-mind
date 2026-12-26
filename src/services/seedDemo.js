@@ -2,6 +2,7 @@ import hydrasynthCurriculum from '../data/hydrasynth-curriculum.json';
 import astrolabCurriculum from '../data/astrolab-37-curriculum.json';
 import mpcCurriculum from '../data/mpc-key-37-curriculum.json';
 import op1Curriculum from '../data/op1-curriculum.json';
+import fm1Curriculum from '../data/fm1-curriculum.json';
 import * as db from './db';
 
 // Each course has its own seed key, so returning visitors get new ones
@@ -26,6 +27,11 @@ const COURSES = [
     seedKey: 'demo_seeded_op1',
     curriculum: op1Curriculum,
     device: { name: 'OP-1', type: 'synthesizer', manufacturer: 'Teenage Engineering' }
+  },
+  {
+    seedKey: 'demo_seeded_fm1',
+    curriculum: fm1Curriculum,
+    device: { name: 'FM-1', type: 'synthesizer', manufacturer: 'M-Vave' }
   }
 ];
 

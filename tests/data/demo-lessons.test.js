@@ -4,9 +4,10 @@ import hydrasynth from '../../src/data/hydrasynth-curriculum.json';
 import astrolab from '../../src/data/astrolab-37-curriculum.json';
 import mpc from '../../src/data/mpc-key-37-curriculum.json';
 import op1 from '../../src/data/op1-curriculum.json';
+import fm1 from '../../src/data/fm1-curriculum.json';
 
 describe('demo lessons', () => {
-  it.each([hydrasynth, astrolab, mpc, op1])('covers every lesson in $title', (curriculum) => {
+  it.each([hydrasynth, astrolab, mpc, op1, fm1])('covers every lesson in $title', (curriculum) => {
     for (const lesson of curriculum.modules.flatMap((m) => m.lessons)) {
       const content = getDemoLesson(curriculum.id, lesson.id);
       expect(content, lesson.id).not.toBeNull();

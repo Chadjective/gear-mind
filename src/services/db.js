@@ -191,7 +191,7 @@ export async function getAllSettings() {
 
 // Never written to a backup file, and never taken from one. The Ollama address is here
 // so that a shared backup can't send someone's questions to another server.
-const SECRET_SETTINGS = ['apiKey', 'ollamaUrl'];
+const SECRET_SETTINGS = ['apiKey', 'geminiKey', 'ollamaUrl'];
 
 export function withoutSecrets(settings = {}) {
   return Object.fromEntries(

@@ -10,6 +10,7 @@ import { DevicePage } from './pages/DevicePage';
 import { LessonPage } from './pages/LessonPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { ConnectPage } from './pages/ConnectPage';
 import { useSettingsStore } from './stores/settingsStore';
 import { seedDemoIfNeeded } from './services/seedDemo';
 import { useDeviceStore } from './stores/deviceStore';
@@ -43,6 +44,7 @@ export default function App() {
             <Route path="/inventory" element={<InventoryPage />} />
             <Route path="/device/:deviceId" element={<DevicePage />} />
             <Route path="/device/:deviceId/lesson/:lessonId" element={<LessonPage />} />
+            <Route path="/connect" element={<ConnectPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>

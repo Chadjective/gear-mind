@@ -6,6 +6,7 @@ import { useSettingsStore } from '../../stores/settingsStore';
 const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/inventory', label: 'My Gear' },
+  { to: '/connect', label: 'Connect' },
   { to: '/settings', label: 'Settings' }
 ];
 

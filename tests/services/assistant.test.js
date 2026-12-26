@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { askLocalModel, buildSystemPrompt, findManualPages, listModels } from '../../src/services/localModel.js';
+import { connectionNotes, connectionBasics } from '../../src/data/connections.js';
+import { ask, askLocalModel, buildConnectPrompt, buildSystemPrompt, findManualPages, listModels } from '../../src/services/assistant.js';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -10,7 +11,28 @@ const streamed = (...chunks) => new Response(new ReadableStream({
   }
 }));
 
-describe('local model', () => {
+describe('help chat', () => {
+  it('sends Gemini the key in a header and reads its stream', async () => {
+    const fetch = vi.fn().mockResolvedValue(streamed(
+      'data: {"candidates":[{"content":{"parts":[{"text":"Use "}]}}]}\r\n\r\nda',
+      'ta: {"candidates":[{"content":{"parts":[{"text":"MIDI."}]},"finishReason":"STOP"}]}\r\n\r\n'
+    ));
+    vi.stubGlobal('fetch', fetch);
+    const history = [{ role: 'user', content: 'a' }, { role: 'assistant', content: 'b' }, { role: 'user', content: 'c' }];
+    await expect(ask({ chatProvider: 'gemini', geminiKey: 'test-key', geminiModel: 'gemini-3.8-flash' }, { system: 's', history }))
+      .resolves.toBe('Use MIDI.');
+    const [address, options] = fetch.mock.calls[0];
+    expect(address).toContain('/gemini-3.8-flash:streamGenerateContent?alt=sse');
+    expect(address).not.toContain('test-key');
+    expect(options.headers['x-goog-api-key']).toBe('test-key');
+    expect(JSON.parse(options.body).contents.map(c => c.role)).toEqual(['user', 'model', 'user']);
+  });
+
+  it('passes on the reason Gemini gives for refusing a key', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ error: { message: 'API key not valid.' } }, { status: 400 })));
+    await expect(ask({ chatProvider: 'gemini', geminiKey: 'x' }, { system: 's', history: [] })).rejects.toThrow('API key not valid.');
+  });
+
   it('lists installed models', async () => {
     const fetch = vi.fn().mockResolvedValue(Response.json({ models: [{ name: 'llama3.2:3b' }] }));
     vi.stubGlobal('fetch', fetch);
@@ -38,6 +60,13 @@ describe('local model', () => {
     const text = '--- Page 1 ---\nPower and setup\n\n--- Page 7 ---\nQuantize notes with timing correct\n\n--- Page 9 ---\nTiming';
     expect(findManualPages(text, 'How do I use timing correct?').map(p => p.page)).toEqual([7, 9]);
     expect(findManualPages(undefined, 'anything')).toEqual([]);
+  });
+
+  it('sends notes only for the instruments picked', () => {
+    const prompt = buildConnectPrompt(['OP-1', 'FM-1'], connectionNotes, connectionBasics);
+    expect(prompt).toContain('OP-1:');
+    expect(prompt).toContain('FM-1:');
+    expect(prompt).not.toContain('MPC Key 37:');
   });
 
   it('only allows page citations when pages are sent', () => {

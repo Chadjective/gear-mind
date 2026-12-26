@@ -32,3 +32,8 @@ export const STATUS_MESSAGES = {
 export const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
 
 export const DEFAULT_OLLAMA_URL = 'http://localhost:11434';
+
+export const GEMINI_MODELS = [
+  { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite (quick)' },
+  { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash (thinks harder)' }
+];

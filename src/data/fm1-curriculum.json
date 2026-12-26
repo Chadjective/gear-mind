@@ -1,0 +1,257 @@
+{
+  "id": "curriculum-fm1-001",
+  "deviceId": "device-fm1-001",
+  "manualId": "manual-fm1-001",
+  "title": "FM-1 Course",
+  "description": "A hands-on course for the M-Vave FM-1, from a first sound to a loop of your own.",
+  "estimatedTotalTime": 185,
+  "modules": [
+    {
+      "id": "module-1",
+      "title": "Play",
+      "description": "Find your way and keep your sounds safe.",
+      "order": 1,
+      "estimatedTime": 45,
+      "lessons": [
+        {
+          "id": "lesson-1-1",
+          "moduleId": "module-1",
+          "title": "Finding Your Way",
+          "order": 1,
+          "estimatedTime": 10,
+          "prerequisites": [],
+          "objectives": [
+            "Use the screen, knobs and Home"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-1-2",
+          "moduleId": "module-1",
+          "title": "Presets, Octave and Transpose",
+          "order": 2,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-1-1"
+          ],
+          "objectives": [
+            "Browse sounds",
+            "Shift and reset pitch"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-1-3",
+          "moduleId": "module-1",
+          "title": "Saving Safely",
+          "order": 3,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-1-2"
+          ],
+          "objectives": [
+            "Set up a practice slot",
+            "Copy and save a voice"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-1-4",
+          "moduleId": "module-1",
+          "title": "Algorithms",
+          "order": 4,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-1-3"
+          ],
+          "objectives": [
+            "Hear how operator routing changes a tone"
+          ],
+          "content": null,
+          "generatedAt": null
+        }
+      ]
+    },
+    {
+      "id": "module-2",
+      "title": "Shape the Sound",
+      "description": "Envelope, effects, movement and operators.",
+      "order": 2,
+      "estimatedTime": 65,
+      "lessons": [
+        {
+          "id": "lesson-2-1",
+          "moduleId": "module-2",
+          "title": "The Envelope",
+          "order": 1,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-1-4"
+          ],
+          "objectives": [
+            "Shape a note over time"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-2-2",
+          "moduleId": "module-2",
+          "title": "The Effect Chain",
+          "order": 2,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-2-1"
+          ],
+          "objectives": [
+            "Switch on and reorder effects"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-2-3",
+          "moduleId": "module-2",
+          "title": "The LFO",
+          "order": 3,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-2-2"
+          ],
+          "objectives": [
+            "Add vibrato or tremolo"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-2-4",
+          "moduleId": "module-2",
+          "title": "Editing Operators",
+          "order": 4,
+          "estimatedTime": 20,
+          "prerequisites": [
+            "lesson-2-3"
+          ],
+          "objectives": [
+            "Adjust and mute operators"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-2-5",
+          "moduleId": "module-2",
+          "title": "Mono, Poly and Global",
+          "order": 5,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-2-4"
+          ],
+          "objectives": [
+            "Use glide in mono mode"
+          ],
+          "content": null,
+          "generatedAt": null
+        }
+      ]
+    },
+    {
+      "id": "module-3",
+      "title": "Patterns",
+      "description": "Arpeggios and sequences.",
+      "order": 3,
+      "estimatedTime": 40,
+      "lessons": [
+        {
+          "id": "lesson-3-1",
+          "moduleId": "module-3",
+          "title": "The Arpeggiator",
+          "order": 1,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-2-5"
+          ],
+          "objectives": [
+            "Play and latch patterns"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-3-2",
+          "moduleId": "module-3",
+          "title": "Sequencer Basics",
+          "order": 2,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-3-1"
+          ],
+          "objectives": [
+            "Record and play a pattern"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-3-3",
+          "moduleId": "module-3",
+          "title": "Rests, Long Notes and Chains",
+          "order": 3,
+          "estimatedTime": 15,
+          "prerequisites": [
+            "lesson-3-2"
+          ],
+          "objectives": [
+            "Edit steps",
+            "Chain patterns"
+          ],
+          "content": null,
+          "generatedAt": null
+        }
+      ]
+    },
+    {
+      "id": "module-4",
+      "title": "Connect and Play",
+      "description": "Use it with other gear and put it together.",
+      "order": 4,
+      "estimatedTime": 35,
+      "lessons": [
+        {
+          "id": "lesson-4-1",
+          "moduleId": "module-4",
+          "title": "MIDI and Bluetooth",
+          "order": 1,
+          "estimatedTime": 10,
+          "prerequisites": [
+            "lesson-3-3"
+          ],
+          "objectives": [
+            "Connect to a computer or phone"
+          ],
+          "content": null,
+          "generatedAt": null
+        },
+        {
+          "id": "lesson-4-2",
+          "moduleId": "module-4",
+          "title": "Mini-Project: Your Own Loop",
+          "order": 2,
+          "estimatedTime": 25,
+          "prerequisites": [
+            "lesson-4-1"
+          ],
+          "objectives": [
+            "Build a loop using your sound"
+          ],
+          "content": null,
+          "generatedAt": null
+        }
+      ]
+    }
+  ]
+}
