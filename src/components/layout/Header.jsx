@@ -35,7 +35,7 @@ export function Header() {
             <path d="M10 20 L16 10 L22 20 Z" fill="none" stroke="white" strokeWidth="2" strokeLinejoin="round" />
             <circle cx="16" cy="17" r="2" fill="white" />
           </svg>
-          GearMind
+          <span className="wordmark text-2xl">GearMind</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
@@ -43,7 +43,7 @@ export function Header() {
             <Link
               key={link.to}
               to={link.to}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-lg text-sm font-mono uppercase tracking-widest transition-colors ${
                 location.pathname === link.to
                   ? 'bg-brand-primary/10 text-brand-primary dark:text-brand-secondary'
                   : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800'

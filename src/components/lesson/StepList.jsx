@@ -8,7 +8,7 @@ export function StepList({ steps }) {
     <ol className="space-y-4">
       {steps.map(step => (
         <li key={step.order} className="flex gap-3">
-          <span className="shrink-0 w-7 h-7 rounded-full bg-brand-primary text-white text-sm font-medium flex items-center justify-center">
+          <span className="shrink-0 w-7 h-7 rounded-md bg-key text-key-text border border-key-edge text-sm font-mono flex items-center justify-center">
             {step.order}
           </span>
           <div className="flex-1 pt-0.5">

@@ -14,8 +14,8 @@ export default defineConfig({
         name: 'GearMind',
         short_name: 'GearMind',
         description: 'Master your music gear through structured learning',
-        theme_color: '#1a5276',
-        background_color: '#ffffff',
+        theme_color: '#292522',
+        background_color: '#292522',
         display: 'standalone',
         orientation: 'portrait',
         icons: [

@@ -15,7 +15,7 @@ export function SelfCheck({ questions, answers, onAnswer }) {
                   onClick={() => onAnswer(q.id, opt)}
                   className={`px-4 py-1.5 rounded-lg text-sm font-medium border transition-colors cursor-pointer ${
                     answers[q.id] === opt
-                      ? 'bg-brand-primary text-white border-brand-primary'
+                      ? 'bg-key text-key-text border-key-edge'
                       : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-brand-primary'
                   }`}
                 >
@@ -33,7 +33,7 @@ export function SelfCheck({ questions, answers, onAnswer }) {
                   onClick={() => onAnswer(q.id, i)}
                   className={`w-full text-left px-4 py-2 rounded-lg text-sm border transition-colors cursor-pointer ${
                     answers[q.id] === i
-                      ? 'bg-brand-primary text-white border-brand-primary'
+                      ? 'bg-key text-key-text border-key-edge'
                       : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-brand-primary'
                   }`}
                 >

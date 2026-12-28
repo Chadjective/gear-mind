@@ -3,7 +3,7 @@ import * as db from '../services/db';
 import { CLAUDE_CHAT_MODELS, DEFAULT_OLLAMA_URL, GEMINI_MODELS } from '../utils/constants';
 
 export const useSettingsStore = create((set, get) => ({
-  theme: 'system',
+  theme: 'dark',
   textSize: 'normal',
   apiKey: '',
   ollamaUrl: DEFAULT_OLLAMA_URL,
@@ -16,7 +16,7 @@ export const useSettingsStore = create((set, get) => ({
   isLoaded: false,
 
   loadSettings: async () => {
-    const theme = await db.getSetting('theme') || 'system';
+    const theme = await db.getSetting('theme') || 'dark';
     const textSize = await db.getSetting('textSize') || 'normal';
     const apiKey = await db.getSetting('apiKey') || '';
     const ollamaUrl = await db.getSetting('ollamaUrl') || DEFAULT_OLLAMA_URL;

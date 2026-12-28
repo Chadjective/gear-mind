@@ -30,14 +30,16 @@ export function HomePage() {
 
   return (
     <div className="animate-fade-in">
-      <div className="text-center py-12">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-3">
-          Master Your Gear
-        </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-400 max-w-lg mx-auto">
-          Your gear has depth you haven't discovered yet. Turn manuals into
-          structured learning paths that meet you where you are.
-        </p>
+      <div className="py-8">
+        <div className="lcd px-5 py-6 md:px-8">
+          <h1 className="text-5xl md:text-6xl leading-none" style={{ fontFamily: 'var(--font-lcd)' }}>
+            Master Your Gear
+          </h1>
+          <p className="mt-3 pt-3 border-t-2 border-lcd-ink/60 text-xl md:text-2xl leading-tight">
+            Your gear has depth you haven't discovered yet. Turn manuals into
+            structured learning paths that meet you where you are.
+          </p>
+        </div>
         {devices.length === 0 && (
           <div className="mt-8">
             <Link to="/inventory">
@@ -53,7 +55,7 @@ export function HomePage() {
       {recentDevices.length > 0 && (
         <section aria-labelledby="recent-heading">
           <div className="flex items-center justify-between mb-4">
-            <h2 id="recent-heading" className="text-xl font-semibold text-gray-900 dark:text-gray-100">
+            <h2 id="recent-heading" className="section-label mr-4">
               Continue Learning
             </h2>
             <Link

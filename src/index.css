@@ -4,14 +4,43 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-sans: 'Barlow', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  --font-mono: 'Share Tech Mono', ui-monospace, monospace;
+  --font-lcd: 'VT323', ui-monospace, monospace;
 
-  --color-brand-primary: #1a5276;
-  --color-brand-secondary: #2e86ab;
-  --color-brand-accent: #a23b72;
+  /* Warm charcoal and lavender greys in place of Tailwind's blue greys */
+  --color-gray-50: #f3efe6;
+  --color-gray-100: #ebe5da;
+  --color-gray-200: #dad2c6;
+  --color-gray-300: #cfc6bd;
+  --color-gray-400: #b5a9c6;
+  --color-gray-500: #8f829e;
+  --color-gray-600: #5b5262;
+  --color-gray-700: #4b4251;
+  --color-gray-750: #3b3532;
+  --color-gray-800: #332e2b;
+  --color-gray-900: #231f1d;
 
-  --color-surface-light: #ffffff;
-  --color-surface-dark: #1a1a2e;
+  /* Hardware look: LCD glass and teal keys */
+  --color-lcd: #b2c95f;
+  --color-lcd-ink: #1e2612;
+  --color-key: #22413e;
+  --color-key-edge: #3b8f87;
+  --color-key-text: #dff7ee;
+  --color-mint: #7ce8bd;
+  --color-label: #b9a3dc;
+
+  --radius-md: 0.125rem;
+  --radius-lg: 0.1875rem;
+  --radius-xl: 0.25rem;
+
+  --color-brand-primary: #1f6b63;
+  --color-brand-secondary: #2f8a80;
+  --color-brand-accent: #7a5ea8;
+
+  --color-surface-light: #f3efe6;
+  --color-surface-dark: #292522;
 
   --animate-fade-in: fadeIn 0.3s ease-out;
   --animate-slide-up: slideUp 0.3s ease-out;
@@ -54,7 +83,7 @@ html.text-xlarge {
 }
 
 .dark *:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-brand-secondary), 0 0 0 4px #1a1a2e;
+  box-shadow: 0 0 0 2px var(--color-brand-secondary), 0 0 0 4px #292522;
 }
 
 /* Skip link */
@@ -77,4 +106,85 @@ html.text-xlarge {
 /* Smooth transitions */
 html {
   transition: background-color 0.2s, color 0.2s;
+}
+
+/* Mint replaces deep teal on the dark surface, so text stays readable */
+.dark {
+  --color-brand-primary: #7ce8bd;
+  --color-brand-secondary: #7ce8bd;
+  color-scheme: dark;
+}
+
+/* Fine grain, like a painted panel */
+body {
+  background-color: var(--color-surface-light);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+}
+
+.dark body {
+  background-color: var(--color-surface-dark);
+}
+
+main h1,
+main h2,
+main h3 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Small spaced caps with a rule running to the edge */
+.section-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono) !important;
+  font-weight: 400;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase;
+  color: var(--color-brand-accent);
+}
+
+.dark .section-label {
+  color: var(--color-label);
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dark .wordmark {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-mint);
+}
+
+/* Green LCD panel with faint scan lines */
+.lcd {
+  font-family: var(--font-lcd);
+  text-transform: uppercase;
+  color: var(--color-lcd-ink);
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 3px), var(--color-lcd);
+  border: 10px solid #15120f;
+  border-radius: 4px;
+}
+
+/* Form fields sit recessed into the panel */
+.dark main input:not([type="checkbox"]):not([type="radio"]),
+.dark main select,
+.dark main textarea {
+  background-color: #1f1b19;
+  border-color: #5a4d66;
 }

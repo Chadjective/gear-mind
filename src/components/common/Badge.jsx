@@ -11,7 +11,7 @@ const variants = {
 export function Badge({ variant = 'secondary', children, className }) {
   return (
     <span className={classNames(
-      'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium',
+      'inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-mono uppercase tracking-wider',
       variants[variant],
       className
     )}>
