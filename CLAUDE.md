@@ -19,7 +19,7 @@ npm run lint         # ESLint
 ## Key Decisions
 
 - **API key stored in browser** (IndexedDB via Settings), never in .env or bundle. User provides their own key.
-- **Demo devices** (Hydrasynth Deluxe, AstroLab 37, MPC Key 37, OP-1, FM-1) seed on launch with pre-written lessons checked against their manuals. Courses are listed in `src/services/seedDemo.js`.
+- **Demo devices** (Hydrasynth Deluxe, AstroLab 37, MPC Key 37, OP-1, FM-1, and FM-1 on SLOOP firmware) seed on launch with pre-written lessons checked against their manuals. Courses are listed in `src/services/seedDemo.js`.
 - **Help chat** uses the user's own Ollama, or Claude or Google Gemini with their own key, with optional web search on those two (`src/services/assistant.js`); courses work without either.
 - **Tailwind v4** with CSS-based config (`@theme` in index.css), class-based dark mode via `@custom-variant dark`.
 - **DOMPurify** sanitizes all lesson HTML rendered via dangerouslySetInnerHTML.

@@ -33,6 +33,13 @@ export const connectionNotes = {
     'MIDI in: 3.5 mm jack (use a 3.5 mm to 5-pin adapter). There is no 5-pin or 3.5 mm MIDI out.',
     'USB-C: MIDI to a computer. Bluetooth MIDI: long-press HOME.',
     'Clock: the arpeggiator and sequencer have a Sync switch to follow an external MIDI clock.'
+  ],
+  'FM-1 (SLOOP)': [
+    'This is an FM-1 running SLOOP 2.8.5, third-party firmware.',
+    'MIDI in: 3.5 mm TRS jack (use a TRS to 5-pin adapter) and USB. There is no MIDI out jack.',
+    'USB: MIDI in and out to a computer, and it sends its audio to the computer. A USB keyboard cannot plug straight in. No Bluetooth MIDI.',
+    'Channels: tracks 1 to 3 use channels 1 to 3 and drums use 10 unless changed in GLO > MIDI.',
+    'Clock: follows MIDI clock when GLO > SYSTEM > SYNC is set to USB or TRS; GLO > MIDI 3 > CLOCK = OUT makes it lead over USB.'
   ]
 };
 

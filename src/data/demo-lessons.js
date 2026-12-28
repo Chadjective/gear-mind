@@ -2,6 +2,7 @@ import { astrolabLessonContent } from './astrolab-37-lessons';
 import { mpcLessonContent } from './mpc-key-37-lessons';
 import { op1LessonContent } from './op1-lessons';
 import { fm1LessonContent } from './fm1-lessons';
+import { fm1SloopLessonContent } from './fm1-sloop-lessons';
 
 export const demoLessonContent = {
   'lesson-1-1': {
@@ -370,7 +371,8 @@ const builtInCourses = {
   'curriculum-astrolab-37-001': astrolabLessonContent,
   'curriculum-mpc-key-37-001': mpcLessonContent,
   'curriculum-op1-001': op1LessonContent,
-  'curriculum-fm1-001': fm1LessonContent
+  'curriculum-fm1-001': fm1LessonContent,
+  'curriculum-fm1-sloop-001': fm1SloopLessonContent
 };
 
 // Lesson ids like 'lesson-1-1' repeat across curricula, so match the course too.

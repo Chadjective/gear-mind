@@ -3,6 +3,7 @@ import astrolabCurriculum from '../data/astrolab-37-curriculum.json';
 import mpcCurriculum from '../data/mpc-key-37-curriculum.json';
 import op1Curriculum from '../data/op1-curriculum.json';
 import fm1Curriculum from '../data/fm1-curriculum.json';
+import fm1SloopCurriculum from '../data/fm1-sloop-curriculum.json';
 import * as db from './db';
 
 // Each course has its own seed key, so returning visitors get new ones
@@ -32,6 +33,11 @@ const COURSES = [
     seedKey: 'demo_seeded_fm1',
     curriculum: fm1Curriculum,
     device: { name: 'FM-1', type: 'synthesizer', manufacturer: 'M-Vave' }
+  },
+  {
+    seedKey: 'demo_seeded_fm1_sloop',
+    curriculum: fm1SloopCurriculum,
+    device: { name: 'FM-1 (SLOOP)', type: 'synthesizer', manufacturer: 'M-Vave' }
   }
 ];
 
